@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <meta name="description" content="A little Yalda night surprise for Mahsa.">
+  <title>Happy Yalda, Mahsa ♡</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #100d19;
+      --wine: #7e1738;
+      --ruby: #d43b58;
+      --gold: #f2c879;
+      --cream: #ffe9c1;
+      --muted: #c9b5b7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 67%, rgba(107, 26, 55, .35), transparent 43%),
+        radial-gradient(ellipse at 50% -12%, rgba(68, 58, 104, .42), transparent 48%),
+        linear-gradient(180deg, #171326 0%, #100d19 55%, #090811 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image: radial-gradient(rgba(255, 255, 255, .45) .65px, transparent .8px);
+      background-size: 29px 29px;
+      mask-image: linear-gradient(to bottom, black, transparent 83%);
+    }
+
+    .moon {
+      position: absolute;
+      top: 9%;
+      right: 13%;
+      width: clamp(48px, 7vw, 86px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #f5dfae;
+      box-shadow: 0 0 28px rgba(245, 223, 174, .25), 0 0 75px rgba(245, 223, 174, .12);
+      opacity: .88;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      top: -11%;
+      left: 27%;
+      border-radius: 50%;
+      background: #171326;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffe9be;
+      box-shadow: 0 0 9px 2px rgba(255, 226, 169, .5);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    .star.s1 {
+      top: 15%;
+      left: 17%;
+      animation-delay: -.8s;
+    }
+
+    .star.s2 {
+      top: 26%;
+      left: 76%;
+      width: 3px;
+      height: 3px;
+      animation-delay: -1.8s;
+    }
+
+    .star.s3 {
+      top: 37%;
+      left: 11%;
+      width: 3px;
+      height: 3px;
+      animation-delay: -1.2s;
+    }
+
+    .star.s4 {
+      top: 11%;
+      left: 61%;
+      width: 2px;
+      height: 2px;
+      animation-delay: -.3s;
+    }
+
+    .star.s5 {
+      top: 31%;
+      left: 89%;
+      width: 2px;
+      height: 2px;
+      animation-delay: -2.2s;
+    }
+
+    .star.s6 {
+      top: 45%;
+      left: 23%;
+      width: 2px;
+      height: 2px;
+      animation-delay: -1.5s;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: .25;
+        transform: scale(.65);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.35);
+      }
+    }
+
+    .garland {
+      position: absolute;
+      top: 0;
+      left: -4%;
+      width: 108%;
+      height: 18%;
+      border-top: 1px solid rgba(242, 200, 121, .16);
+      border-radius: 0 0 50% 50%;
+      transform: translateY(-55%);
+      pointer-events: none;
+    }
+
+    .garland::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-bottom: 1px solid rgba(242, 200, 121, .22);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .lantern {
+      position: absolute;
+      top: 7%;
+      width: 28px;
+      height: 39px;
+      border: 1px solid rgba(242, 200, 121, .55);
+      border-radius: 8px 8px 12px 12px;
+      background: linear-gradient(180deg, rgba(242, 200, 121, .22), rgba(212, 59, 88, .18));
+      box-shadow: 0 0 22px rgba(242, 200, 121, .18), inset 0 0 15px rgba(242, 200, 121, .12);
+    }
+
+    .lantern::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 7px;
+      border: 1px solid rgba(242, 200, 121, .5);
+      border-bottom: 0;
+      left: 8px;
+      top: -7px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .lantern::after {
+      content: "✦";
+      position: absolute;
+      inset: 7px 0 auto;
+      text-align: center;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .lantern.l1 {
+      left: 12%;
+      transform: rotate(-8deg);
+    }
+
+    .lantern.l2 {
+      left: 34%;
+      top: 4%;
+      transform: scale(.8) rotate(7deg);
+    }
+
+    .lantern.l3 {
+      right: 30%;
+      top: 5%;
+      transform: scale(.86) rotate(-5deg);
+    }
+
+    .lantern.l4 {
+      right: 10%;
+      transform: rotate(8deg);
+    }
+
+    .heading {
+      position: absolute;
+      z-index: 2;
+      top: clamp(34px, 6vh, 64px);
+      left: 20px;
+      right: 20px;
+      text-align: center;
+      animation: fadeDown 1.3s ease both;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font: 600 10px/1.2 system-ui, sans-serif;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 5.1vw, 48px);
+      font-weight: 400;
+      letter-spacing: .025em;
+      color: #fff0d2;
+      text-shadow: 0 0 24px rgba(242, 200, 121, .15);
+    }
+
+    .subheading {
+      margin: 10px 0 0;
+      color: #cdbbc3;
+      font: 13px/1.5 system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floor-glow {
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      bottom: 8%;
+      width: min(85vw, 720px);
+      height: 28%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(189, 49, 73, .2), transparent 69%);
+      filter: blur(12px);
+    }
+
+    .carpet {
+      position: absolute;
+      z-index: 1;
+      bottom: -16%;
+      left: 50%;
+      width: min(72vw, 650px);
+      height: 62%;
+      transform: translateX(-50%) perspective(400px) rotateX(34deg);
+      transform-origin: bottom center;
+      clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+      background:
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(242, 200, 121, .09) 29px 31px, transparent 32px 58px),
+        repeating-linear-gradient(0deg, rgba(126, 23, 56, .12) 0 3px, transparent 4px 22px),
+        linear-gradient(90deg, #37162b, #6d1d3d 50%, #37162b);
+      border-top: 1px solid rgba(242, 200, 121, .45);
+      box-shadow: 0 -10px 60px rgba(104, 23, 54, .16);
+      opacity: .76;
+    }
+
+    .carpet::before {
+      content: "";
+      position: absolute;
+      inset: 7% 30%;
+      border: 1px solid rgba(242, 200, 121, .45);
+      background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(242, 200, 121, .1) 13px 14px, transparent 15px 26px);
+    }
+
+    .carpet::after {
+      content: "✦   ❖   ✦";
+      position: absolute;
+      top: 15%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(242, 200, 121, .55);
+      font-size: 17px;
+      letter-spacing: 14px;
+    }
+
+    .side-fruit {
+      position: absolute;
+      z-index: 2;
+      bottom: 4%;
+      width: clamp(95px, 17vw, 190px);
+      opacity: .88;
+      filter: drop-shadow(0 15px 20px rgba(0, 0, 0, .28));
+    }
+
+    .side-fruit.left {
+      left: max(-26px, 2vw);
+      transform: rotate(-13deg);
+    }
+
+    .side-fruit.right {
+      right: max(-24px, 2vw);
+      transform: rotate(11deg) scale(.94);
+    }
+
+    .cat-shadow {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 11.5%;
+      width: 170px;
+      height: 24px;
+      transform: translateX(-50%) scale(.3);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .58);
+      filter: blur(9px);
+      animation: shadowGrow 5.9s cubic-bezier(.2, .75, .2, 1) forwards;
+    }
+
+    @keyframes shadowGrow {
+      0% {
+        transform: translateX(-50%) scale(.18);
+        opacity: .15;
+      }
+
+      18% {
+        opacity: .38;
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1.24);
+        opacity: .72;
+      }
+    }
+
+    .cat-walker {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 13%;
+      width: clamp(140px, 20vw, 220px);
+      transform: translateX(-50%) scale(.2);
+      transform-origin: center bottom;
+      filter: drop-shadow(0 0 18px rgba(0, 0, 0, .5));
+      animation: approach 5.9s cubic-bezier(.19, .73, .24, 1) forwards;
+    }
+
+    @keyframes approach {
+      0% {
+        transform: translateX(-50%) translateY(-3vh) scale(.17);
+      }
+
+      18% {
+        transform: translateX(-50%) translateY(-2vh) scale(.24);
+      }
+
+      48% {
+        transform: translateX(-50%) translateY(0) scale(.57);
+      }
+
+      76% {
+        transform: translateX(-50%) translateY(0) scale(.88);
+      }
+
+      91%,
+      100% {
+        transform: translateX(-50%) translateY(0) scale(1.04);
+      }
+    }
+
+    .cat-svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .cat-body {
+      transform-origin: 130px 175px;
+      animation: bodyBob .48s ease-in-out 9 alternate;
+    }
+
+    @keyframes bodyBob {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-4px);
+      }
+    }
+
+    .tail {
+      transform-origin: 190px 177px;
+      animation: tailSway 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes tailSway {
+      from {
+        transform: rotate(-13deg);
+      }
+
+      to {
+        transform: rotate(15deg);
+      }
+    }
+
+    .leg-front-left {
+      transform-origin: 102px 207px;
+      animation: stepA .48s ease-in-out 9 alternate;
+    }
+
+    .leg-front-right {
+      transform-origin: 151px 207px;
+      animation: stepB .48s ease-in-out 9 alternate;
+    }
+
+    .leg-back-left {
+      transform-origin: 87px 194px;
+      animation: stepB .48s ease-in-out 9 alternate;
+    }
+
+    .leg-back-right {
+      transform-origin: 168px 194px;
+      animation: stepA .48s ease-in-out 9 alternate;
+    }
+
+    @keyframes stepA {
+      from {
+        transform: rotate(-10deg);
+      }
+
+      to {
+        transform: rotate(10deg);
+      }
+    }
+
+    @keyframes stepB {
+      from {
+        transform: rotate(10deg);
+      }
+
+      to {
+        transform: rotate(-10deg);
+      }
+    }
+
+    .eyes {
+      animation: blink 4s 1.7s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes blink {
+
+      0%,
+      46%,
+      50%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      48% {
+        transform: scaleY(.08);
+      }
+    }
+
+    .speech {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: min(49%, 440px);
+      width: min(300px, calc(100vw - 44px));
+      padding: 18px 20px 16px;
+      text-align: center;
+      color: #502137;
+      background: linear-gradient(145deg, #fff1d4, #f5d8ad);
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 19px 19px 19px 5px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .28), 0 0 35px rgba(242, 200, 121, .12);
+      opacity: 0;
+      transform: translate(12%, 14px) scale(.82);
+      pointer-events: none;
+      animation: bubbleIn .85s cubic-bezier(.2, .8, .2, 1) 5.65s forwards;
+    }
+
+    .speech::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      bottom: -12px;
+      width: 22px;
+      height: 22px;
+      background: #f5d8ad;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .06));
+    }
+
+    .speech .tiny-heart {
+      display: block;
+      color: #a32d4b;
+      font-size: 17px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .speech p {
+      margin: 0;
+      font-size: clamp(19px, 3vw, 24px);
+      line-height: 1.22;
+    }
+
+    .speech small {
+      display: block;
+      margin-top: 8px;
+      color: #8e4a5a;
+      font: 10px/1.3 system-ui, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    @keyframes bubbleIn {
+      0% {
+        opacity: 0;
+        transform: translate(12%, 14px) scale(.82);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translate(12%, -4px) scale(1.03);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate(12%, 0) scale(1);
+      }
+    }
+
+    .footer {
+      position: absolute;
+      z-index: 9;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 232, 198, .6);
+      font: 10px/1.4 system-ui, sans-serif;
+      letter-spacing: .2em;
+    }
+
+    .replay {
+      border: 1px solid rgba(242, 200, 121, .42);
+      background: rgba(30, 19, 32, .55);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font: 11px system-ui, sans-serif;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .replay:hover {
+      background: rgba(126, 23, 56, .55);
+      transform: translateY(-2px);
+    }
+
+    .replay:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media (max-height: 650px) {
+      .heading {
+        top: 22px;
+      }
+
+      .subheading {
+        margin-top: 5px;
+      }
+
+      .cat-walker {
+        bottom: 8%;
+        width: clamp(115px, 17vw, 165px);
+      }
+
+      .cat-shadow {
+        bottom: 7%;
+      }
+
+      .carpet {
+        height: 55%;
+      }
+
+      .speech {
+        bottom: 42%;
+      }
+
+      .side-fruit {
+        bottom: 2%;
+        width: 105px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .moon {
+        right: 8%;
+        top: 14%;
+      }
+
+      .heading {
+        top: 8%;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+      }
+
+      .subheading {
+        font-size: 11px;
+      }
+
+      .carpet {
+        width: 105vw;
+        height: 57%;
+        bottom: -14%;
+      }
+
+      .cat-walker {
+        width: 180px;
+        bottom: 12%;
+      }
+
+      .cat-shadow {
+        bottom: 10%;
+      }
+
+      .speech {
+        left: 50%;
+        bottom: 47%;
+        transform: translate(-50%, 14px) scale(.82);
+        border-radius: 18px 18px 18px 5px;
+        animation-name: bubbleMobile;
+      }
+
+      @keyframes bubbleMobile {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 14px) scale(.82);
+        }
+
+        70% {
+          opacity: 1;
+          transform: translate(-50%, -4px) scale(1.03);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1);
+        }
+      }
+
+      .speech::after {
+        left: 50%;
+        margin-left: -9px;
+      }
+
+      .side-fruit.left {
+        left: -30px;
+      }
+
+      .side-fruit.right {
+        right: -30px;
+      }
+
+      .footer {
+        bottom: 12px;
+      }
+
+      .lantern.l2,
+      .lantern.l3 {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+
+      .speech {
+        opacity: 1;
+        transform: translate(12%, 0) scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene" id="scene" aria-label="A Yalda night greeting for Mahsa">
+    <div class="garland" aria-hidden="true">
+      <span class="lantern l1"></span><span class="lantern l2"></span>
+      <span class="lantern l3"></span><span class="lantern l4"></span>
+    </div>
+    <div class="moon" aria-hidden="true"></div>
+    <i class="star s1" aria-hidden="true"></i><i class="star s2" aria-hidden="true"></i>
+    <i class="star s3" aria-hidden="true"></i><i class="star s4" aria-hidden="true"></i>
+    <i class="star s5" aria-hidden="true"></i><i class="star s6" aria-hidden="true"></i>
+
+    <header class="heading">
+      <p class="eyebrow">The longest night · the warmest wishes</p>
+      <h1>Shab-e Yalda</h1>
+      <p class="subheading">A little midnight surprise is coming your way…</p>
+    </header>
+
+    <div class="floor-glow" aria-hidden="true"></div>
+    <div class="carpet" aria-hidden="true"></div>
+
+    <!-- Watermelon slice -->
+    <svg class="side-fruit left" viewBox="0 0 180 150" aria-hidden="true">
+      <path d="M18 105 A82 82 0 0 1 162 105 Z" fill="#e64b62" stroke="#f2c879" stroke-width="5" />
+      <path d="M29 105 A69 69 0 0 1 151 105 Z" fill="#f58a83" />
+      <path d="M39 105 A59 59 0 0 1 141 105 Z" fill="#e8435b" />
+      <path d="M18 105 A82 82 0 0 1 162 105" fill="none" stroke="#4b9b68" stroke-width="12" stroke-linecap="round" />
+      <g fill="#351a2b">
+        <ellipse cx="65" cy="67" rx="3.5" ry="7" transform="rotate(-25 65 67)" />
+        <ellipse cx="91" cy="48" rx="3.5" ry="7" />
+        <ellipse cx="116" cy="68" rx="3.5" ry="7" transform="rotate(25 116 68)" />
+      </g>
+    </svg>
+
+    <!-- Pomegranate -->
+    <svg class="side-fruit right" viewBox="0 0 180 160" aria-hidden="true">
+      <path d="M88 24 L72 7 L90 15 L104 4 L101 26" fill="#b52d4a" stroke="#e7a95d" stroke-width="2" />
+      <path d="M89 27 C45 8 17 47 26 91 C34 132 60 147 91 147 C125 147 151 126 155 91 C162 47 131 9 89 27Z"
+        fill="#a91f43" stroke="#e65a69" stroke-width="3" />
+      <path d="M49 54 C55 34 71 28 84 31" fill="none" stroke="#f18b81" stroke-width="5" stroke-linecap="round"
+        opacity=".55" />
+      <g fill="#f5c36f">
+        <circle cx="68" cy="83" r="5" />
+        <circle cx="91" cy="72" r="5" />
+        <circle cx="113" cy="89" r="5" />
+        <circle cx="83" cy="111" r="5" />
+        <circle cx="111" cy="119" r="4" />
+      </g>
+    </svg>
+
+    <div class="cat-shadow" aria-hidden="true"></div>
+    <div class="cat-walker" id="cat" aria-label="A black cat walking closer">
+      <svg class="cat-svg" viewBox="0 0 260 300" role="img" aria-label="Black cat with golden eyes">
+        <g class="tail">
+          <path d="M184 178 C224 170 227 137 214 119 C203 103 181 112 190 126 C195 135 209 128 207 119" fill="none"
+            stroke="#09090e" stroke-width="17" stroke-linecap="round" />
+          <path d="M184 178 C224 170 227 137 214 119" fill="none" stroke="#17141d" stroke-width="2"
+            stroke-linecap="round" opacity=".5" />
+        </g>
+        <g class="cat-body">
+          <ellipse cx="130" cy="180" rx="65" ry="76" fill="#0b0a10" />
+          <ellipse cx="130" cy="194" rx="38" ry="49" fill="#15121b" opacity=".8" />
+          <path d="M83 144 C87 102 103 94 130 94 C159 94 175 112 177 148 C157 169 103 169 83 144Z" fill="#0a0910" />
+          <g class="leg-back-left">
+            <path d="M83 190 C69 215 72 247 78 267 Q81 278 94 275 L100 268 C94 245 105 219 105 197Z" fill="#09090f" />
+          </g>
+          <g class="leg-back-right">
+            <path d="M158 190 C172 213 170 247 164 267 Q161 278 148 275 L142 268 C148 245 137 219 137 197Z"
+              fill="#09090f" />
+          </g>
+          <g class="leg-front-left">
+            <path d="M103 195 C94 217 93 247 97 272 Q99 282 111 281 Q120 279 118 270 C112 245 124 220 122 199Z"
+              fill="#111019" />
+            <path d="M98 271 Q106 276 118 270" fill="none" stroke="#4c3441" stroke-width="2" opacity=".55" />
+          </g>
+          <g class="leg-front-right">
+            <path d="M143 195 C152 217 153 247 149 272 Q147 282 135 281 Q126 279 128 270 C134 245 122 220 124 199Z"
+              fill="#111019" />
+            <path d="M149 271 Q141 276 129 270" fill="none" stroke="#4c3441" stroke-width="2" opacity=".55" />
+          </g>
+          <!-- front-facing head and pointed ears -->
+          <path d="M78 91 L70 26 Q69 17 78 23 L112 49 Q130 42 148 49 L181 23 Q190 17 189 27 L182 93Z" fill="#09080e" />
+          <path d="M84 73 L80 37 L105 58Z M176 73 L180 37 L155 58Z" fill="#5a263c" opacity=".62" />
+          <path d="M78 77 C78 44 101 36 130 36 C159 36 182 48 182 79 C182 119 160 143 130 143 C100 143 78 117 78 77Z"
+            fill="#0b0a10" />
+          <path
+            d="M93 105 C102 119 115 123 130 123 C145 123 158 119 167 105 C160 133 145 143 130 143 C115 143 100 133 93 105Z"
+            fill="#15121b" />
+          <g class="eyes">
+            <ellipse cx="105" cy="87" rx="10" ry="13" fill="#e6bd68" />
+            <ellipse cx="155" cy="87" rx="10" ry="13" fill="#e6bd68" />
+            <ellipse cx="106" cy="88" rx="3.3" ry="10" fill="#171019" />
+            <ellipse cx="154" cy="88" rx="3.3" ry="10" fill="#171019" />
+            <circle cx="102" cy="82" r="2.2" fill="#fff2cf" />
+            <circle cx="151" cy="82" r="2.2" fill="#fff2cf" />
+          </g>
+          <path d="M124 108 Q130 103 136 108 Q130 116 124 108Z" fill="#b85a69" />
+          <path d="M130 115 Q126 123 119 121 M130 115 Q134 123 141 121" fill="none" stroke="#9f6170" stroke-width="2"
+            stroke-linecap="round" />
+          <g fill="none" stroke="#c7aeb4" stroke-width="1.4" stroke-linecap="round" opacity=".72">
+            <path d="M94 111 L58 103 M94 119 L58 121 M166 111 L202 103 M166 119 L202 121" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="speech" id="speech" aria-live="polite">
+      <span class="tiny-heart">♥</span>
+      <p>Happy Yalda to u, Mahsa ♡</p>
+
+    </aside>
+
+    <div class="footer">
+      <span>MADE WITH LOVE</span>
+      <button class="replay" id="replay" type="button">Watch again ↻</button>
+      <span>♥ &nbsp; یلدا مبارک</span>
+    </div>
+  </main>
+  <script>
+    // Replay the little walk without reloading the page.
+    const replayButton = document.getElementById('replay');
+    const scene = document.getElementById('scene');
+    replayButton.addEventListener('click', () => {
+      scene.classList.remove('replay');
+      // Force animation restart after removing the class.
+      void scene.offsetWidth;
+      scene.classList.add('replay');
+      const animated = scene.querySelectorAll('.cat-walker, .cat-shadow, .speech, .cat-body, .tail, .leg-front-left, .leg-front-right, .leg-back-left, .leg-back-right');
+      animated.forEach((item) => {
+        item.style.animation = 'none';
+        void item.offsetWidth;
+        item.style.animation = '';
+      });
+    });
+  </script>
+</body>
+
+</html>
